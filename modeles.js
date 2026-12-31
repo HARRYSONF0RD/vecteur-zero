@@ -34,7 +34,7 @@ const SHIP={
 const GEO={},hullE=hullM.clone();hullE.bumpMap=null;hullE.specularMap=null;hullE.specular=new THREE.Color(0x666666);
 /* pj : appareil du joueur, toujours en détail complet ; les autres passent en version légère au loin */
 const geos=(k,l)=>{const id=k+l;if(!GEO[id]){Bld.lite=l;const b=SHIP[k]();Bld.lite=0;GEO[id]=[b.geo(0),b.geo(1),b.noz||[]]}return GEO[id]};
-const FIN={faux:95,aiguille:95,enclume:95,as:95,javelot:95,fregate:480,croiseur:620,kharon:800};
+const FIN={faux:95,aiguille:95,enclume:95,as:95,javelot:95,fregate:480,croiseur:620,kharon:800,mere:1250};
 const model=(k,pj)=>{const g=new THREE.Group(),A=geos(k,0),part=(q,m)=>{const h=new THREE.Group();h.add(new THREE.Mesh(q[0],m));if(q[1])h.add(new THREE.Mesh(q[1],glowM));return h};if(pj||!FIN[k])g.add(part(A,pj?hullM:hullE));else{const L=new THREE.LOD();L.addLevel(part(A,hullE),0);L.addLevel(part(geos(k,1),hullE),FIN[k]);g.add(L)}g.noz=A[2];return g};
 const NOISE=`float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float nz(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<OCT;i++){s+=a*nz(p);p=p*2.03+7.1;a*=.5;}return s;}`;
 /* ciel calculé une seule fois par mission, puis gardé en image */
